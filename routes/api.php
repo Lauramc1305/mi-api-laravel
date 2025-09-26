@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ProductoController;
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| is assigned the "api" middleware group. Enjoy building your API!
+|
+*/
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
+});
+Route::post('/usuarios', [UsuarioController::class, 'guardar']);
+Route::delete('/usuarios/{id}', [UsuarioController::class, 'eliminar']);
+Route::post('/categorias', [CategoriaController::class, 'store']);
+Route::delete('/categorias/{id}', [CategoriaController::class, 'destroy']);
+Route::post('/productos', [ProductoController::class, 'guardar']);
+Route::delete('/productos/{id}', [ProductoController::class, 'eliminar']);
