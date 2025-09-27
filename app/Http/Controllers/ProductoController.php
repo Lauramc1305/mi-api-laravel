@@ -42,4 +42,37 @@ class ProductoController extends Controller
         'mensaje' => 'Producto eliminado correctamente'
     ]);
 }
+
+    public function index()
+{
+    $productos = Producto::all();
+    return response()->json($productos);
+}
+
+    public function update(Request $request, $id)
+{
+    $producto = Producto::find($id);
+
+    if (!$producto) {
+        return response()->json([
+            'status' => 404,
+            'mensaje' => 'Producto no encontrado'
+        ], 404);
+    }
+
+    $request->validate([
+        'nombre' => 'sometimes|string|max:255',
+        'descripcion' => 'sometimes|string',
+        'precio' => 'sometimes|integer',
+        'id_categoria' => 'sometimes|exists:categorias,id'
+    ]);
+
+    $producto->update($request->all());
+
+    return response()->json([
+        'status' => 200,
+        'mensaje' => 'Producto actualizado correctamente',
+        'producto' => $producto
+    ]);
+}
 }

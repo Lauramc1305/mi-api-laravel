@@ -41,6 +41,38 @@ class CategoriaController extends Controller
     return response()->json([
         'status' => 200,
         'mensaje' => 'Categoría eliminada exitosamente'
+    ]);   
+}
+
+public function index()
+{
+    $categorias = \App\Models\Categoria::all(); 
+    return response()->json($categorias);
+}
+
+public function update(Request $request, $id)
+{
+    $categoria = Categoria::find($id);
+
+    if (!$categoria) {
+        return response()->json([
+            'status' => 404,
+            'mensaje' => 'Categoría no encontrada'
+        ], 404);
+    }
+
+    // Validar el nombre si quieres
+    $request->validate([
+        'nombre' => 'required|string|max:255'
+    ]);
+
+    $categoria->nombre = $request->nombre;
+    $categoria->save();
+
+    return response()->json([
+        'status' => 200,
+        'mensaje' => 'Categoría actualizada exitosamente',
+        'categoria' => $categoria
     ]);
 }
 }
